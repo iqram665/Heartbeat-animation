@@ -1,0 +1,85 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #05050a; /* Pure Dark background */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.heartbeat-container {
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+}
+
+.heartbeat-svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* পেছনের ডার্ক রেড মরা লাইন */
+.heartbeat-base {
+    fill: none;
+    stroke: #4a0e17; /* Pure Dark Red Color */
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Front moving neon glowing pulse line*/
+.heartbeat-pulse {
+    fill: none;
+    stroke: #ff2a54; /* Pure Bright Electric Red Pulse */
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    
+    /* Dash array to hide the line, which will be revealed by the animation */
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    animation: drawPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes drawPulse {
+    0% { stroke-dashoffset: 600; }
+    40% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: -600; }
+}
+
+/* Front moving neon glowing pulse line*/
+.feelings-text {
+    margin-top: 40px;
+    font-size: 1.8rem;
+    color: #ff2a54; /* Pure Bright Electric Red Color */
+    letter-spacing: 2px;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(255, 42, 84, 0.6), 0 0 30px rgba(255, 42, 84, 0.2);
+    
+    /* Front moving neon glowing pulse line */
+    animation: pulses 1s ease-in-out infinite;
+    transform-origin: center bottom;
+}
+
+/* Front moving neon glowing pulse line */
+@keyframes pulses {
+@keyframes pulses {
+    0% {
+        transform: scale(1.0);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1.0);
+    }
+}
